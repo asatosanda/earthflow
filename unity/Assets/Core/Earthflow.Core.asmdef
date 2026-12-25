@@ -1,0 +1,6 @@
+{
+    "name": "Earthflow.Core",
+    "rootNamespace": "Earthflow.Core",
+    "autoReferenced": true,
+    "noEngineReferences": true
+}

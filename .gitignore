@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+.venv/
+.pytest_cache/
+# .NET
+bin/
+obj/
+# Unity
+/unity/[Ll]ibrary/
+/unity/[Tt]emp/
+/unity/[Oo]bj/
+/unity/[Bb]uild*/
+/unity/[Ll]ogs/
+/unity/[Uu]ser[Ss]ettings/
+*.csproj.user
+*.ulf
+# Created by Earthflow > Create scene and by every build
+/unity/Assets/Scenes/
+/unity/Assets/Scenes.meta
+/unity/Assets/StreamingAssets.meta
+/build/

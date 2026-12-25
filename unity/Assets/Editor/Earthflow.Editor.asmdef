@@ -1,0 +1,6 @@
+{
+    "name": "Earthflow.Editor",
+    "rootNamespace": "Earthflow.Editor",
+    "references": ["Earthflow.Core", "Earthflow.View"],
+    "includePlatforms": ["Editor"]
+}

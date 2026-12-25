@@ -1,0 +1,6 @@
+{
+    "name": "Earthflow.View",
+    "rootNamespace": "Earthflow.View",
+    "references": ["Earthflow.Core"],
+    "autoReferenced": true
+}
