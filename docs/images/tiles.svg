@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" font-family="system-ui, sans-serif" font-size="14">
+  <title>One tile is replaced by four sharper ones as you get closer</title>
+  <rect width="720" height="270" fill="#ffffff"/>
+  <g fill="none" stroke="#3b6ea5" stroke-width="2">
+    <rect x="30" y="50" width="160" height="160" fill="#dce9f6"/>
+    <g fill="#b9d3ec">
+      <rect x="280" y="50" width="80" height="80"/><rect x="360" y="50" width="80" height="80"/>
+      <rect x="280" y="130" width="80" height="80"/><rect x="360" y="130" width="80" height="80"/>
+    </g>
+    <g fill="#dce9f6"><rect x="530" y="50" width="80" height="80" fill="#b9d3ec"/><rect x="610" y="50" width="80" height="80" fill="#b9d3ec"/><rect x="530" y="130" width="80" height="80" fill="#b9d3ec"/></g>
+    <g fill="#8db8e2"><rect x="610" y="130" width="40" height="40"/><rect x="650" y="130" width="40" height="40"/><rect x="610" y="170" width="40" height="40"/><rect x="650" y="170" width="40" height="40"/></g>
+  </g>
+  <g stroke="#555" stroke-width="2" fill="none"><path d="M205 130h55m-9-6l9 6l-9 6"/><path d="M455 130h55m-9-6l9 6l-9 6"/></g>
+  <g fill="#222" text-anchor="middle">
+    <text x="110" y="34">Far away: one picture</text>
+    <text x="360" y="34">Closer: four pictures</text>
+    <text x="610" y="34">Closer to one corner</text>
+    <text x="360" y="244">Every square has the same number of dots, so smaller squares look sharper.</text>
+  </g>
+</svg>
