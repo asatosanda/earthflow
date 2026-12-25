@@ -35,18 +35,27 @@ namespace Earthflow.View
             float width = Screen.width / scale, height = Screen.height / scale;
             style ??= new GUIStyle(GUI.skin.label) { fontSize = 14, wordWrap = false };
             credit ??= new GUIStyle(style) { fontSize = 11, alignment = TextAnchor.LowerRight };
-            GUI.Label(new Rect(16, 12, 900, 200), Status(), style);
+            string status = Status();
+            Vector2 size = style.CalcSize(new GUIContent(status));
+            Shade(new Rect(8, 6, size.x + 16, size.y + 12));
+            GUI.Label(new Rect(16, 12, size.x, size.y), status, style);
+            Shade(new Rect(width - 488, height - 34, 480, 26));
             GUI.Label(new Rect(width - 616, height - 36, 600, 24),
                 "Pictures: NASA GIBS, Blue Marble. Wind: NOAA Global Forecast System, simplified.", credit);
             if (Wind.Running)
                 Legend(height);
         }
 
+        /// <summary>A dark background, so the text stays readable on top of the wind.</summary>
+        static void Shade(Rect area) =>
+            GUI.DrawTexture(area, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(0, 0, 0, 0.6f), 0, 6);
+
         void Legend(float height)
         {
             WindManifest.Level level = Wind.Maps.Manifest.levels[Wind.Level];
-            GUI.DrawTexture(new Rect(16, height - 32, 200, 10), Wind.ColorScale);
-            GUI.Label(new Rect(16, height - 56, 400, 24), $"Wind from 0 to {level.range:0} m/s ({level.range * 2.23694f:0} mph) or more", style);
+            Shade(new Rect(8, height - 60, 310, 52));
+            GUI.DrawTexture(new Rect(16, height - 26, 200, 10), Wind.ColorScale);
+            GUI.Label(new Rect(16, height - 54, 400, 24), $"Wind from 0 to {level.range:0} m/s ({level.range * 2.23694f:0} mph) or more", style);
         }
 
         string WindStatus()

@@ -9,4 +9,17 @@ We acknowledge the use of imagery provided by services from NASA's
 [Global Imagery Browse Services (GIBS)](https://www.earthdata.nasa.gov/gibs), part of NASA's Earth Science Data
 and Information System (ESDIS).
 
-NASA does not endorse this project.
+## Wind
+
+Global Forecast System, 0.5 degree, 10 to 20 January 2026, from the National Oceanic and Atmospheric
+Administration (NOAA), through the
+[NOAA Open Data Dissemination program](https://registry.opendata.aws/noaa-gfs-bdp-pds). NOAA lets anyone use
+the data. The maps in this project are changed: they are stored with less precision. They are not original NOAA
+data.
+
+## Random numbers in the particle shader
+
+"pcg3d" from Jarzynski and Olano (2020), "Hash Functions for GPU Rendering", Journal of Computer Graphics
+Techniques 9(3).
+
+NASA and NOAA do not endorse this project.

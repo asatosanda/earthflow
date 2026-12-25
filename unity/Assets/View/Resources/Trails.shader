@@ -65,7 +65,9 @@ Shader "Earthflow/Trails"
                 // Above 1 the point is on this side of the horizon.
                 float seen = saturate((dot(here.xyz, _WorldSpaceCameraPos) - 1) * 8);
                 o.color.rgb = tex2Dlod(_Colors, float4(Speed(here) / _FastestColor, 0.5, 0, 0)).rgb;
-                o.color.a = _Strength * fade * seen * (1 - vertex.y / (BLOCKS - 1));
+                // Slow wind is fainter, so that crowds of short trails do not hide the globe.
+                float strength = _Strength * lerp(0.35, 1, saturate(2 * Speed(here) / _FastestColor));
+                o.color.a = strength * fade * seen * (1 - vertex.y / (BLOCKS - 1));
                 return o;
             }
 

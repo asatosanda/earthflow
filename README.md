@@ -2,21 +2,35 @@
 
 [![Tests](https://github.com/asatosanda/earthflow/actions/workflows/tests.yml/badge.svg)](https://github.com/asatosanda/earthflow/actions/workflows/tests.yml)
 
-A globe in your browser that will show the world's winds. So far it has the globe itself, with NASA's pictures
-of Earth that get sharper as you zoom in. Wind comes next.
+Watch the world's winds on a globe in your browser. 102,400 particles drift with real wind from ten days in
+January 2026, on top of NASA's pictures of Earth. You can see the jet streams about 10 km up, or the wind near
+the ground.
+
+**[Open it in your browser](https://asatosanda.github.io/earthflow/)**
 
 | Control | |
 | --- | --- |
 | Drag, arrow keys or W A S D | Turn the globe |
 | Scroll, + and - | Zoom |
+| 1, 2, 3 | Wind 10 m above the ground, about 1.5 km up, or about 10 km up |
+| Space | Pause |
 
 ## How it is built
 
 `unity/Assets/Core` is plain C# with no Unity code, so it can be tested in seconds. It decides which pictures
 to show and how the camera moves. `unity/Assets/View` draws the result and reads the mouse and keyboard. The
-scene is created from code, and GitHub tests and builds every push with Unity 6000.3.31f1.
+scene is created from code, and GitHub tests and builds every push with Unity 6000.3.31f1. A Python script in
+`tools/wind` turns NOAA's weather files into small maps before each build.
 
-[How the globe works](docs/design/globe.md)
+Design notes, in plain words: [the globe](docs/design/globe.md), [the wind maps](docs/design/wind-maps.md) and
+[the particles](docs/design/particles.md)
+
+## Check it on your computer
+
+- [Speed](https://asatosanda.github.io/earthflow/?check=speed): frame times with an empty screen, the globe, and
+  the wind.
+- [Accuracy](https://asatosanda.github.io/earthflow/?check=wind): sends every particle around the globe in a
+  made-up wind. They should come back to where they started.
 
 ## Run the tests
 
@@ -24,11 +38,12 @@ You need Python 3.13 and the .NET 8 SDK.
 
 ```
 pip install -r requirements.txt
+python -m tools.wind.build
 python -m pytest
 dotnet test tests/core
 ```
 
 ## Credits
 
-Pictures are from NASA's Global Imagery Browse Services. NASA does not endorse this project. See
-[CREDITS.md](CREDITS.md).
+Pictures are from NASA's Global Imagery Browse Services, and wind is from NOAA's Global Forecast System. NASA and
+NOAA do not endorse this project. See [CREDITS.md](CREDITS.md).

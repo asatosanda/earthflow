@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" font-family="system-ui, sans-serif" font-size="14">
+  <title>Each particle's place is stored as the color of one dot in a picture</title>
+  <rect width="720" height="250" fill="#ffffff"/>
+  <g stroke="#ffffff" stroke-width="2">
+    <g id="r"><rect x="30" y="50" width="40" height="40" fill="#d96b4a"/><rect x="70" y="50" width="40" height="40" fill="#e3b04b"/><rect x="110" y="50" width="40" height="40" fill="#5b9bd5"/><rect x="150" y="50" width="40" height="40" fill="#7bb274"/></g>
+    <rect x="30" y="90" width="40" height="40" fill="#8f7cc0"/><rect x="70" y="90" width="40" height="40" fill="#5b9bd5"/><rect x="110" y="90" width="40" height="40" fill="#d96b4a"/><rect x="150" y="90" width="40" height="40" fill="#e3b04b"/>
+    <rect x="30" y="130" width="40" height="40" fill="#7bb274"/><rect x="70" y="130" width="40" height="40" fill="#d96b4a"/><rect x="110" y="130" width="40" height="40" fill="#8f7cc0"/><rect x="150" y="130" width="40" height="40" fill="#5b9bd5"/>
+  </g>
+  <rect x="110" y="50" width="40" height="40" fill="none" stroke="#222" stroke-width="3"/>
+  <circle cx="360" cy="110" r="70" fill="#dce9f6" stroke="#3b6ea5" stroke-width="2"/>
+  <circle cx="385" cy="85" r="6" fill="#5b9bd5" stroke="#222" stroke-width="2"/>
+  <path d="M155 66C230 40 300 50 374 80" fill="none" stroke="#555" stroke-width="2"/>
+  <circle cx="600" cy="110" r="70" fill="#dce9f6" stroke="#3b6ea5" stroke-width="2"/>
+  <path d="M625 85q12 14 10 32" fill="none" stroke="#5b9bd5" stroke-width="4"/>
+  <circle cx="635" cy="119" r="6" fill="#5b9bd5" stroke="#222" stroke-width="2"/>
+  <path d="M445 110h70m-10-6l10 6l-10 6" fill="none" stroke="#555" stroke-width="2"/>
+  <g fill="#222" text-anchor="middle">
+    <text x="110" y="34">A picture of 102,400 dots</text>
+    <text x="360" y="26">One dot is one particle</text>
+    <text x="600" y="26">The wind moves it</text>
+    <text x="360" y="222">Its red, green and blue are not a color to look at. They are the three numbers that say where it is.</text>
+  </g>
+</svg>

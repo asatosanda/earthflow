@@ -8,7 +8,7 @@ namespace Earthflow.View
     public sealed class WindView : MonoBehaviour
     {
         const int RowsPerPart = 10;
-        const float CaptureSeconds = 0.1f, LongestFrame = 0.05f;
+        const float CaptureSeconds = 0.2f, LongestFrame = 0.05f;
 
         static readonly int Particles = Shader.PropertyToID("_Particles"), FirstRow = Shader.PropertyToID("_FirstRow"),
             SinceCapture = Shader.PropertyToID("_SinceCapture"), Fastest = Shader.PropertyToID("_FastestColor"),
