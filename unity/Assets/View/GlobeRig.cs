@@ -10,8 +10,8 @@ namespace Earthflow.View
         // Screen heights per second, and zoom steps per second.
         const float KeySpeed = 0.6f, KeyZoom = 8;
 
-        /// <summary>Opens over the Pacific, looking at Japan and the start of its jet stream.</summary>
-        public Orbit Orbit { get; private set; } = new Orbit(150, 25);
+        /// <summary>Opens on Japan and the start of its jet stream.</summary>
+        public Orbit Orbit { get; private set; } = new Orbit(140, 35);
 
         Vector3 lastMouse;
 

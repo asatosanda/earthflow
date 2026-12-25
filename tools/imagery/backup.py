@@ -11,7 +11,7 @@ from pathlib import Path
 from PIL import Image
 
 LAYER = "https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/BlueMarble_ShadedRelief_Bathymetry/default/500m"
-OUTPUT = Path(__file__).resolve().parents[2] / "unity/Assets/View/Resources/Earth.jpg"
+OUTPUT = Path(__file__).resolve().parents[2] / "unity/Assets/View/Resources/Earth.jpg.bytes"
 # At level 2 a tile covers 72 degrees, so the third row is half empty.
 LEVEL, ROWS, COLUMNS, TILE = 2, 3, 5, 512
 SIZE = (2048, 1024)
@@ -32,5 +32,5 @@ def join(fetch):
 
 
 if __name__ == "__main__":
-    join(fetch).save(OUTPUT, quality=88)
+    join(fetch).save(OUTPUT, "JPEG", quality=88)
     print(f"{OUTPUT}: {OUTPUT.stat().st_size / 1024:.0f} KB")

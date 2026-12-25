@@ -51,8 +51,8 @@ namespace Earthflow.View
                 materials[level] = new Material(shader) { renderQueue = (int)RenderQueue.Transparent + level };
             tileMesh = Grid(TileGrid, TileGrid);
             globeMesh = Grid(180, 90);
-            var picture = Resources.Load<Texture2D>("Earth");
-            picture.wrapMode = TextureWrapMode.Clamp;
+            // Kept as a JPEG file, because Unity would unpack it into something many times larger.
+            TryRead(Resources.Load<TextAsset>("Earth.jpg").bytes, out Texture2D picture);
             backup = Properties(picture, -180, 90, 360, 180);
             backup.SetFloat(Opacity, 1);
         }
@@ -110,16 +110,11 @@ namespace Earthflow.View
 
         void Unpack(TileId id, byte[] bytes)
         {
-            var picture = new Texture2D(2, 2, TextureFormat.RGB24, true);
-            if (!picture.LoadImage(bytes, true))
+            if (!TryRead(bytes, out Texture2D picture))
             {
-                Destroy(picture);
                 queue.Failed(id, Time.realtimeSinceStartupAsDouble);
                 return;
             }
-            picture.wrapMode = TextureWrapMode.Clamp;
-            picture.filterMode = FilterMode.Trilinear;
-            picture.anisoLevel = 4;
             tiles[id] = new Tile
             {
                 Picture = picture,
@@ -127,6 +122,20 @@ namespace Earthflow.View
                 LastUsed = Time.frameCount
             };
             queue.Finished(id);
+        }
+
+        static bool TryRead(byte[] jpeg, out Texture2D picture)
+        {
+            picture = new Texture2D(2, 2, TextureFormat.RGB24, true);
+            if (!picture.LoadImage(jpeg, true))
+            {
+                Destroy(picture);
+                return false;
+            }
+            picture.wrapMode = TextureWrapMode.Clamp;
+            picture.filterMode = FilterMode.Trilinear;
+            picture.anisoLevel = 4;
+            return true;
         }
 
         static MaterialPropertyBlock Properties(Texture picture, double west, double north, double width, double height)
