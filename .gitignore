@@ -1,3 +1,6 @@
+# NOAA downloads and the maps made from them (rebuilt by tools/wind)
+/data/
+/unity/Assets/StreamingAssets/
 # Python
 __pycache__/
 .venv/

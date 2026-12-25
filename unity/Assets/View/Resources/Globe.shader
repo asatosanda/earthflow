@@ -24,6 +24,7 @@ Shader "Earthflow/Globe"
             sampler2D _MainTex;
             float4 _Bounds; // West, north, width and height, in radians.
             float _Opacity;
+            float _GlobeLight; // Below 1 when the wind is on, so that it stands out.
 
             struct Varyings
             {
@@ -45,7 +46,7 @@ Shader "Earthflow/Globe"
 
             half4 frag(Varyings i) : SV_Target
             {
-                return half4(tex2D(_MainTex, i.uv).rgb, _Opacity);
+                return half4(tex2D(_MainTex, i.uv).rgb * _GlobeLight, _Opacity);
             }
             ENDHLSL
         }

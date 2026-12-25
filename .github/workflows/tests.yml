@@ -18,7 +18,13 @@ jobs:
         with:
           dotnet-version: "8.0.x"
       - run: pip install -r requirements.txt
-      - name: Picture tests
-        run: python -m pytest
+      - uses: actions/cache@v4
+        with:
+          path: data
+          key: noaa-${{ hashFiles('tools/wind/config.json') }}
+      - name: Build the wind maps
+        run: python -m tools.wind.build
+      - name: Picture and wind tests
+        run: python -m pytest -s
       - name: Core tests
         run: dotnet test tests/core

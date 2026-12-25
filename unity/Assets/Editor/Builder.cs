@@ -30,9 +30,18 @@ namespace Earthflow.Editor
 
             var globe = new GameObject("Globe").AddComponent<GlobeView>();
             globe.Rig = rig;
+            var wind = new GameObject("Wind").AddComponent<WindView>();
+            wind.Rig = rig;
+            wind.Maps = wind.gameObject.AddComponent<WindMaps>();
+            var speed = new GameObject("Checks").AddComponent<SpeedCheck>();
+            speed.Globe = globe;
+            speed.Wind = wind;
             var hud = new GameObject("Hud").AddComponent<Hud>();
             hud.Globe = globe;
             hud.Rig = rig;
+            hud.Wind = wind;
+            hud.Speed = speed;
+            hud.WindCheck = speed.gameObject.AddComponent<WindCheck>();
             Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.SaveScene(scene, ScenePath);
         }
@@ -40,6 +49,8 @@ namespace Earthflow.Editor
         // Run with: -batchmode -quit -executeMethod Earthflow.Editor.Builder.Web -customBuildPath <folder>
         public static void Web()
         {
+            if (!File.Exists("Assets/StreamingAssets/wind/manifest.json"))
+                throw new BuildFailedException("The wind maps are missing. Run: python -m tools.wind.build");
             CreateScene();
             PlayerSettings.companyName = "Asato Sanda";
             PlayerSettings.productName = "Earthflow";
