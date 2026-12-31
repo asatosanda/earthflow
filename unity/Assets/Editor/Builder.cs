@@ -33,15 +33,19 @@ namespace Earthflow.Editor
             var wind = new GameObject("Wind").AddComponent<WindView>();
             wind.Rig = rig;
             wind.Maps = wind.gameObject.AddComponent<WindMaps>();
+            var sun = new GameObject("Sun").AddComponent<SunView>();
+            sun.Wind = wind;
             var speed = new GameObject("Checks").AddComponent<SpeedCheck>();
             speed.Globe = globe;
             speed.Wind = wind;
+            speed.Sun = sun;
             var hud = new GameObject("Hud").AddComponent<Hud>();
             hud.Globe = globe;
             hud.Rig = rig;
             hud.Wind = wind;
             hud.Speed = speed;
             hud.WindCheck = speed.gameObject.AddComponent<WindCheck>();
+            hud.AirCheck = speed.gameObject.AddComponent<AirCheck>();
             Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.SaveScene(scene, ScenePath);
         }

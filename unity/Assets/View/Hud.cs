@@ -12,6 +12,7 @@ namespace Earthflow.View
         public WindView Wind;
         public SpeedCheck Speed;
         public WindCheck WindCheck;
+        public AirCheck AirCheck;
 
         float smoothedFrame = 1 / 60f;
         bool announced;
@@ -73,14 +74,14 @@ namespace Earthflow.View
 
         string Status()
         {
-            string check = Speed.Report ?? WindCheck.Report;
+            string check = Speed.Report ?? WindCheck.Report ?? AirCheck.Report;
             if (check != null)
                 return check;
             Orbit orbit = Rig.Orbit;
             string pictures = Globe.ServiceDown ? "NASA's picture service is not answering. Showing the built-in picture."
                 : Globe.Remaining > 0 ? $"Loading {Globe.Remaining} pictures" : "All pictures loaded";
             return "Earthflow\nDrag to turn, scroll to zoom, or use the arrow keys with + and -\n"
-                + "1, 2, 3: height. Space: pause\n"
+                + "1, 2, 3: height. Space: pause. L: sunlight\n"
                 + $"{Side(orbit.Latitude, "N", "S")}, {Side(orbit.Longitude, "E", "W")}, "
                 + $"{orbit.Altitude * Sphere.RadiusKm:N0} km up. {1 / smoothedFrame:0} fps\n{pictures}\n{WindStatus()}";
         }

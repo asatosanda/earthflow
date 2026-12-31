@@ -164,7 +164,8 @@ namespace Earthflow.View
             tiles.Remove(oldest);
         }
 
-        static Mesh Grid(int across, int down)
+        /// <summary>A flat grid from 0 to 1. The shaders bend it onto the globe.</summary>
+        internal static Mesh Grid(int across, int down)
         {
             var vertices = new Vector3[(across + 1) * (down + 1)];
             for (int y = 0, i = 0; y <= down; y++)

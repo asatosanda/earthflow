@@ -7,8 +7,8 @@ using UnityEngine;
 namespace Earthflow.View
 {
     /// <summary>
-    /// Opening the page with ?check=speed measures frame times with nothing drawn, with the globe, and with the
-    /// wind. If the empty screen is just as slow, the browser is holding the speed down, not Earthflow.
+    /// Opening the page with ?check=speed measures frame times with nothing drawn, and then adding the globe, the
+    /// sun and air, and the wind. If the empty screen is just as slow, the browser is holding the speed down, not Earthflow.
     /// </summary>
     public sealed class SpeedCheck : MonoBehaviour
     {
@@ -16,6 +16,7 @@ namespace Earthflow.View
 
         public GlobeView Globe;
         public WindView Wind;
+        public SunView Sun;
 
         public string Report { get; private set; }
 
@@ -32,11 +33,14 @@ namespace Earthflow.View
             text.AppendLine($"{SystemInfo.graphicsDeviceName}, {Screen.width} x {Screen.height} pixels");
             Wind.enabled = false;
             Globe.enabled = false;
+            Sun.enabled = false;
             yield return Measure("Empty screen");
             Globe.enabled = true;
             yield return Measure("Globe");
+            Sun.enabled = true;
+            yield return Measure("Globe, sun and air");
             Wind.enabled = true;
-            yield return Measure($"Globe and {ParticleField.Count:N0} particles");
+            yield return Measure($"Globe, sun, air and {ParticleField.Count:N0} particles");
             Report = text.ToString();
             Debug.Log($"Speed check done\n{text}");
         }
