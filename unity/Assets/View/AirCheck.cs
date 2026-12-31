@@ -24,7 +24,7 @@ namespace Earthflow.View
                 yield break;
             Report = "Air check: running";
             // SunView sets the Sun for the screen, so this check puts its own in place right before drawing.
-            var material = new Material(Resources.Load<Shader>("Air"));
+            var material = new Material(Resources.Load<Shader>("AirCheck"));
             Vec3 middle = Sphere.Point(0, 0), side = Sphere.East(0), eye = middle * Distance;
             material.SetVector("_Eye", ToUnity(eye));
 
@@ -48,7 +48,7 @@ namespace Earthflow.View
             {
                 Vec3 sun = middle * Math.Cos(angle * Sphere.Degrees) + side * Math.Sin(angle * Sphere.Degrees);
                 Shader.SetGlobalVector("_Sun", ToUnity(sun));
-                Graphics.Blit(picture, target, material, 1);
+                Graphics.Blit(picture, target, material);
                 RenderTexture.active = target;
                 copy.ReadPixels(new Rect(0, 0, Lines, 1), 0, 0);
                 RenderTexture.active = null;
