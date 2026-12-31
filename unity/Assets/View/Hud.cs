@@ -43,7 +43,7 @@ namespace Earthflow.View
             Shade(new Rect(width - 488, height - 34, 480, 26));
             GUI.Label(new Rect(width - 616, height - 36, 600, 24),
                 "Pictures: NASA GIBS, Blue Marble. Wind: NOAA Global Forecast System, simplified.", credit);
-            if (Wind.Running)
+            if (Wind.Running && !Wind.Hidden)
                 Legend(height);
         }
 
@@ -81,7 +81,7 @@ namespace Earthflow.View
             string pictures = Globe.ServiceDown ? "NASA's picture service is not answering. Showing the built-in picture."
                 : Globe.Remaining > 0 ? $"Loading {Globe.Remaining} pictures" : "All pictures loaded";
             return "Earthflow\nDrag to turn, scroll to zoom, or use the arrow keys with + and -\n"
-                + "1, 2, 3: height. Space: pause. L: sunlight\n"
+                + "1, 2, 3: height. Space: pause. L: sunlight. H: hide the wind\n"
                 + $"{Side(orbit.Latitude, "N", "S")}, {Side(orbit.Longitude, "E", "W")}, "
                 + $"{orbit.Altitude * Sphere.RadiusKm:N0} km up. {1 / smoothedFrame:0} fps\n{pictures}\n{WindStatus()}";
         }

@@ -16,6 +16,7 @@ the ground.
 | 1, 2, 3 | Wind 10 m above the ground, about 1.5 km up, or about 10 km up |
 | Space | Pause |
 | L | Sunlight on or off |
+| H | Hide or show the wind |
 
 ## How it is built
 

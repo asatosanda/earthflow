@@ -22,6 +22,8 @@ namespace Earthflow.View
         /// <summary>The height shown, as a number into the manifest's levels.</summary>
         public int Level { get; private set; } = 2;
         public bool Paused { get; private set; }
+        /// <summary>The wind keeps moving, but is not drawn.</summary>
+        public bool Hidden { get; private set; }
         public bool Running { get; private set; }
         public Texture2D ColorScale { get; private set; }
         /// <summary>Hours of wind per second.</summary>
@@ -36,7 +38,7 @@ namespace Earthflow.View
         float sinceCapture;
         int shownLevel = -1;
 
-        void OnEnable() => Shader.SetGlobalFloat(GlobeLight, 0.55f);
+        void OnEnable() => Shader.SetGlobalFloat(GlobeLight, Hidden ? 1 : 0.55f);
         void OnDisable() => Shader.SetGlobalFloat(GlobeLight, 1);
 
         void Start()
@@ -67,6 +69,11 @@ namespace Earthflow.View
                     Level = i;
             if (Input.GetKeyDown(KeyCode.Space))
                 Paused = !Paused;
+            if (Input.GetKeyDown(KeyCode.H))
+            {
+                Hidden = !Hidden;
+                Shader.SetGlobalFloat(GlobeLight, Hidden ? 1 : 0.55f);
+            }
         }
 
         void LateUpdate()
@@ -99,7 +106,8 @@ namespace Earthflow.View
             field.Move(before, after, share, windSeconds, seconds, capture, fresh);
             if (ready)
                 Clock.Advance(windSeconds);
-            Draw();
+            if (!Hidden)
+                Draw();
         }
 
         void Draw()
