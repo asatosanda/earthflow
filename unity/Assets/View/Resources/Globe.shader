@@ -26,7 +26,7 @@ Shader "Earthflow/Globe"
             sampler2D _MainTex;
             float4 _Bounds; // West, north, width and height, in radians.
             float _Opacity;
-            float _GlobeLight; // Below 1 when the wind is on, so that it stands out.
+            float _GlobeLight; // Without sunlight. Below 1 when the wind is on, so that it stands out.
 
             struct Varyings
             {
@@ -50,7 +50,7 @@ Shader "Earthflow/Globe"
 
             float4 frag(Varyings i) : SV_Target
             {
-                float3 color = tex2D(_MainTex, i.uv).rgb * _GlobeLight;
+                float3 color = tex2D(_MainTex, i.uv).rgb;
                 if (_Sun.w > 0.5)
                 {
                     float3 up = normalize(i.ground);
@@ -58,8 +58,10 @@ Shader "Earthflow/Globe"
                     // Sunlight loses some of its light on the way down, and again on the way up to the camera.
                     float3 day = max(0, towardsSun) * ToSpace(GROUND, max(0, towardsSun)) * ToSpace(GROUND, max(0, towardsEye));
                     // The night is lit a little, so that the map stays visible. This part is not real.
-                    color *= day * _Exposure + 0.06;
+                    color *= day * _Exposure + 0.04;
                 }
+                else
+                    color *= _GlobeLight;
                 return float4(color, _Opacity);
             }
             ENDHLSL

@@ -61,7 +61,8 @@ seconds, fades out, and starts again at a random place there. This keeps the win
 That uses the exact wind. The full test stores the same wind in a map with one byte per number, and moves all
 102,400 particles with the real shader, in steps as large as at 10 fps. They miss by 4.5 km on average and 75 km
 at most. Nearly all of that comes from rounding in the map, not from the method. The shader agrees with a
-separate version in plain C# within 0.1 km. This was run in Chrome without a graphics card. You can run it on
+separate version in plain C# within 0.1 km. That was in Chrome without a graphics card. On a Mac with an
+Apple M3 the average miss is 4.4 km, the largest 75 km, and the difference from C# at most 1 km. You can run it on
 yours by adding `?check=wind` to the address.
 
 ## Assumptions and limits

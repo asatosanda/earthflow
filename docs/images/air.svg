@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" font-family="system-ui, sans-serif" font-size="14">
+  <title>Sunlight enters the air, bounces once, and travels to the camera</title>
+  <rect width="720" height="270" fill="#ffffff"/>
+  <clipPath id="c"><rect width="720" height="225"/></clipPath>
+  <g clip-path="url(#c)">
+    <circle cx="360" cy="560" r="430" fill="#cfe3f7"/>
+    <circle cx="360" cy="560" r="370" fill="#6f8f5f"/>
+  </g>
+  <g fill="none" stroke="#e0a100" stroke-width="2.5">
+    <path d="M150 20L262 158"/><path d="M250 20L340 154"/><path d="M350 20L430 156"/>
+  </g>
+  <path d="M175 160L640 152" stroke="#2f6db5" stroke-width="3" fill="none"/>
+  <path d="M630 146l12 6l-12 7" stroke="#2f6db5" stroke-width="3" fill="none"/>
+  <g fill="#2f6db5"><circle cx="263" cy="159" r="6"/><circle cx="341" cy="157" r="6"/><circle cx="431" cy="156" r="6"/></g>
+  <g fill="#222">
+    <text x="385" y="30">Sunlight</text>
+    <text x="650" y="146">Camera</text>
+    <text x="360" y="215" text-anchor="middle" fill="#ffffff">Ground</text>
+    <text x="100" y="205" text-anchor="middle">Air</text>
+    <text x="360" y="252" text-anchor="middle">At each blue dot, a little sunlight bounces towards the camera. The app adds up the dots.</text>
+  </g>
+</svg>

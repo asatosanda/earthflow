@@ -22,7 +22,7 @@ namespace Earthflow.View
         void Awake()
         {
             Shader.SetGlobalTexture(TableId, TablePicture());
-            Shader.SetGlobalFloat(ExposureId, 1.5f);
+            Shader.SetGlobalFloat(ExposureId, 3);
         }
 
         void Start()

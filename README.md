@@ -3,7 +3,8 @@
 [![Tests](https://github.com/asatosanda/earthflow/actions/workflows/tests.yml/badge.svg)](https://github.com/asatosanda/earthflow/actions/workflows/tests.yml)
 
 Watch the world's winds on a globe in your browser. 102,400 particles drift with real wind from ten days in
-January 2026, on top of NASA's pictures of Earth. You can see the jet streams about 10 km up, or the wind near
+January 2026, on top of NASA's pictures of Earth. Day, night and the blue
+glow of the air follow the real place of the Sun. You can see the jet streams about 10 km up, or the wind near
 the ground.
 
 **[Open it in your browser](https://asatosanda.github.io/earthflow/)**
@@ -14,6 +15,7 @@ the ground.
 | Scroll, + and - | Zoom |
 | 1, 2, 3 | Wind 10 m above the ground, about 1.5 km up, or about 10 km up |
 | Space | Pause |
+| L | Sunlight on or off |
 
 ## How it is built
 
@@ -22,15 +24,17 @@ to show and how the camera moves. `unity/Assets/View` draws the result and reads
 scene is created from code, and GitHub tests and builds every push with Unity 6000.3.31f1. A Python script in
 `tools/wind` turns NOAA's weather files into small maps before each build.
 
-Design notes, in plain words: [the globe](docs/design/globe.md), [the wind maps](docs/design/wind-maps.md) and
-[the particles](docs/design/particles.md)
+Design notes, in plain words: [the globe](docs/design/globe.md), [the wind maps](docs/design/wind-maps.md),
+[the particles](docs/design/particles.md), [the sun](docs/design/sun.md) and [the air](docs/design/air.md)
 
 ## Check it on your computer
 
-- [Speed](https://asatosanda.github.io/earthflow/?check=speed): frame times with an empty screen, the globe, and
-  the wind.
-- [Accuracy](https://asatosanda.github.io/earthflow/?check=wind): sends every particle around the globe in a
+- [Speed](https://asatosanda.github.io/earthflow/?check=speed): frame times with an empty screen, the globe, the
+  sun and air, and the wind. Measured results are in [PERFORMANCE.md](PERFORMANCE.md).
+- [Wind accuracy](https://asatosanda.github.io/earthflow/?check=wind): sends every particle around the globe in a
   made-up wind. They should come back to where they started.
+- [Air accuracy](https://asatosanda.github.io/earthflow/?check=air): compares the glow from your graphics card with a
+  slow, more exact calculation.
 
 ## Run the tests
 

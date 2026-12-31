@@ -36,7 +36,7 @@ namespace Earthflow.View
         float sinceCapture;
         int shownLevel = -1;
 
-        void OnEnable() => Shader.SetGlobalFloat(GlobeLight, 0.75f);
+        void OnEnable() => Shader.SetGlobalFloat(GlobeLight, 0.55f);
         void OnDisable() => Shader.SetGlobalFloat(GlobeLight, 1);
 
         void Start()
