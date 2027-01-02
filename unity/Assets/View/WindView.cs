@@ -26,6 +26,8 @@ namespace Earthflow.View
         public bool Paused { get; set; }
         /// <summary>True while the time slider is held. The clock waits.</summary>
         public bool Scrubbing { get; set; }
+        /// <summary>The wind keeps blowing, but the date stands still. For the tour.</summary>
+        public bool HoldTime { get; set; }
         /// <summary>False while maps for the current time and height are still loading.</summary>
         public bool Ready { get; private set; }
 
@@ -132,7 +134,7 @@ namespace Earthflow.View
             if (Ready && unsettled && Paused)
                 Settle();
             unsettled &= !Ready;
-            if (Ready && !Scrubbing)
+            if (Ready && !Scrubbing && !HoldTime)
                 Clock.Advance(windSeconds);
             if (!Hidden)
                 Draw();

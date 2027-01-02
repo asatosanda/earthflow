@@ -20,6 +20,7 @@ namespace Earthflow.View
         public WindCheck WindCheck;
         public AirCheck AirCheck;
         public ProbeCheck ProbeCheck;
+        public Tour Tour;
 
         /// <summary>True while a button, switch or slider is selected. Arrow keys and space then belong to it.</summary>
         public bool HasFocus => screen?.focusController?.focusedElement != null;
@@ -34,6 +35,8 @@ namespace Earthflow.View
         Toggle wind, sunlight, glow;
         VisualElement scale, bar, about, nowhere;
         Probe probe;
+        TourCard tourCard;
+        VisualElement help;
         float smoothedFrame = 1 / 60f, nextText;
         bool announced;
 
@@ -53,12 +56,16 @@ namespace Earthflow.View
             about = Box(top, "card");
             about.AddToClassList("about");
             Text(about, "Earthflow", "title");
-            Text(about, "Drag to turn, scroll to zoom, and click the globe to read the wind there.", "quiet");
-            Text(about, "Keys: arrows turn, + and - zoom, comma and period change the time, P reads the wind in the middle.", "quiet");
-            status = Text(about, "", "quiet");
+            help = Box(about, "help", false);
+            Text(help, "Drag to turn, scroll to zoom, and click the globe to read the wind there.", "quiet");
+            Text(help, "Keys: arrows turn, + and - zoom, comma and period change the time, P reads the wind in the middle.", "quiet");
+            status = Text(help, "", "quiet");
+            help.Add(new Button(() => Tour.Go(0)) { text = "Start the jet stream tour (T)" });
+            tourCard = new TourCard(about, Tour);
             credit = Text(about, "Pictures: NASA GIBS, Blue Marble. Wind: NOAA Global Forecast System, simplified.", "quiet");
             report = Text(about, "", "report");
             probe = new Probe(top, screen, this);
+            Tour.Arrived += place => probe.Show(place);
 
             bar = Box(screen, "card");
             bar.AddToClassList("bar");
@@ -184,10 +191,18 @@ namespace Earthflow.View
                 Sun.Glow = !Sun.Glow;
             if (Input.GetKeyDown(KeyCode.P))
                 probe.Place(new Vector3(Screen.width / 2f, Screen.height / 2f));
+            if (Input.GetKeyDown(KeyCode.T))
+                Tour.Go(0);
+            if (Input.GetKeyDown(KeyCode.N) && Tour.Running)
+                Tour.Next();
+            if (Input.GetKeyDown(KeyCode.B) && Tour.Running)
+                Tour.Back();
             if (Input.GetKeyDown(KeyCode.Escape))
             {
                 if (HasFocus)
                     LetGo();
+                else if (Tour.Running)
+                    Tour.Leave();
                 else
                     probe.Close();
             }
@@ -198,7 +213,8 @@ namespace Earthflow.View
         {
             string check = Speed.Report ?? WindCheck.Report ?? AirCheck.Report ?? ProbeCheck.Report;
             Display(report, check != null);
-            Display(status, check == null);
+            Display(help, check == null && !Tour.Running);
+            tourCard.Show(check == null);
             Display(credit, check == null);
             Display(bar, check == null || Speed.WithButtons);
             about.EnableInClassList("about", check == null);

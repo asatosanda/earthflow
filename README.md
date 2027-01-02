@@ -7,7 +7,8 @@ January 2026, on top of NASA's pictures of Earth. Day, night and the blue
 glow of the air follow the real place of the Sun. You can see the jet streams about 10 km up, or the wind near
 the ground.
 
-**[Open it in your browser](https://asatosanda.github.io/earthflow/)**
+**[Open it in your browser](https://asatosanda.github.io/earthflow/)** or
+**[start with the jet stream tour](https://asatosanda.github.io/earthflow/?tour)**
 
 | Control | |
 | --- | --- |
@@ -18,6 +19,7 @@ the ground.
 | 1, 2, 3 | Wind 10 m above the ground, about 1.5 km up, or about 10 km up |
 | Space | Pause |
 | L | Sunlight on or off |
+| T, then N and B | Start the tour, next stop, and back |
 | G | Glow of the air on or off |
 | H | Hide or show the wind |
 | Tab, then arrow keys, Space and Esc | Select a button or the slider, use it, and let go |
@@ -30,8 +32,9 @@ scene is created from code, and GitHub tests and builds every push with Unity 60
 `tools/wind` turns NOAA's weather files into small maps before each build.
 
 Design notes, in plain words: [the globe](docs/design/globe.md), [the wind maps](docs/design/wind-maps.md),
-[the particles](docs/design/particles.md), [the sun](docs/design/sun.md), [the air](docs/design/air.md) and
-[the controls](docs/design/controls.md)
+[the particles](docs/design/particles.md), [the sun](docs/design/sun.md), [the air](docs/design/air.md),
+[the controls](docs/design/controls.md) and [the tour](docs/design/tour.md). [How to write the tour](docs/TOUR.md)
+explains how to change its words.
 
 ## Check it on your computer
 

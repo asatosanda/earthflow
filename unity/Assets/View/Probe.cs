@@ -29,7 +29,12 @@ namespace Earthflow.View
         /// <summary>Reads the wind at a point on the screen. A point next to the globe closes the probe.</summary>
         public void Place(Vector3 mouse)
         {
-            place = controls.Under(mouse);
+            Show(controls.Under(mouse));
+        }
+
+        public void Show(Vec3? here)
+        {
+            place = here;
             Controls.Display(card, place != null);
             Read();
         }
@@ -53,7 +58,7 @@ namespace Earthflow.View
                 return;
             }
             var reading = new WindReading(controls.Wind.At(here), here);
-            Controls.Set(speed, $"{reading.Speed:0} m/s ({reading.Speed * 2.23694:0} mph)");
+            Controls.Set(speed, Speed(reading));
             Controls.Set(from, $"From the {reading.FromName}, {controls.Wind.Maps.Manifest.levels[controls.Wind.Level].name.ToLowerInvariant()}");
         }
 
@@ -71,6 +76,8 @@ namespace Earthflow.View
             ring.style.left = spot.x;
             ring.style.top = spot.y;
         }
+
+        public static string Speed(WindReading reading) => $"{reading.Speed:0} m/s ({reading.Speed * 2.23694:0} mph)";
 
         static string Side(double degrees, string positive, string negative) =>
             $"{Math.Abs(degrees):0.0}° {(degrees < 0 ? negative : positive)}";

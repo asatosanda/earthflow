@@ -55,6 +55,9 @@ namespace Earthflow.Editor
             controls.ProbeCheck = speed.gameObject.AddComponent<ProbeCheck>();
             controls.ProbeCheck.Wind = wind;
             controls.ProbeCheck.Controls = controls;
+            controls.Tour = new GameObject("Tour").AddComponent<Tour>();
+            controls.Tour.Rig = rig;
+            controls.Tour.Wind = wind;
             rig.Controls = controls;
             EditorSceneManager.SaveScene(scene, ScenePath);
         }

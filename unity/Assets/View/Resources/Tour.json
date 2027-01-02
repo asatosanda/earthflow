@@ -1,0 +1,69 @@
+{
+  "placeholder": true,
+  "stops": [
+    {
+      "title": "Down here",
+      "text": "This is Tokyo. Near the ground, the wind blows at {speed} right now.",
+      "time": "2026-01-11T03:00:00Z",
+      "height": "ground",
+      "view": { "longitude": 139.7, "latitude": 35.7, "altitude": 0.5 },
+      "marker": { "longitude": 139.7, "latitude": 35.7 }
+    },
+    {
+      "title": "Ten kilometers up",
+      "text": "Same place, same moment, but about as high as airliners fly. Now it is {speed}.",
+      "time": "2026-01-11T03:00:00Z",
+      "height": "jet",
+      "view": { "longitude": 139.7, "latitude": 35.7, "altitude": 1.0 },
+      "marker": { "longitude": 139.7, "latitude": 35.7 }
+    },
+    {
+      "title": "A river of air",
+      "text": "This red band is the jet stream. Here, in the middle of it, the wind comes from the {from} at {speed}.",
+      "time": "2026-01-11T03:00:00Z",
+      "height": "jet",
+      "view": { "longitude": 136, "latitude": 33, "altitude": 1.5 },
+      "marker": { "longitude": 134, "latitude": 31 }
+    },
+    {
+      "title": "Across the Pacific",
+      "text": "The jet stream keeps going across the ocean. Here it blows at {speed}.",
+      "time": "2026-01-12T00:00:00Z",
+      "height": "jet",
+      "view": { "longitude": -178, "latitude": 36, "altitude": 1.6 },
+      "marker": { "longitude": -179, "latitude": 32 }
+    },
+    {
+      "title": "It bends",
+      "text": "Over North America it bends north and south like a snake. At the marker it reaches {speed}.",
+      "time": "2026-01-15T18:00:00Z",
+      "height": "jet",
+      "view": { "longitude": -88, "latitude": 42, "altitude": 1.7 },
+      "marker": { "longitude": -72, "latitude": 38 }
+    },
+    {
+      "title": "Free speed for planes",
+      "text": "Over the Atlantic, planes that fly east get a push. Here the push would be up to {speed}.",
+      "time": "2026-01-19T15:00:00Z",
+      "height": "jet",
+      "view": { "longitude": -38, "latitude": 48, "altitude": 1.4 },
+      "marker": { "longitude": -43, "latitude": 52.5 }
+    },
+    {
+      "title": "The south has one too",
+      "text": "The southern half of Earth has its own jet stream. It also comes from the {from}, at {speed}.",
+      "time": "2026-01-19T16:00:00Z",
+      "height": "jet",
+      "view": { "longitude": -25, "latitude": -42, "altitude": 1.6 },
+      "marker": { "longitude": -30, "latitude": -48 }
+    },
+    {
+      "title": "Why it is there",
+      "text": "Jet streams follow the borders between warm and cold air, and Earth's turning helps to make them. Near the equator, at the marker, it is only {speed}.",
+      "time": "2026-01-19T16:00:00Z",
+      "height": "jet",
+      "view": { "longitude": -15, "latitude": 12, "altitude": 2.8 },
+      "marker": { "longitude": 0, "latitude": 0 }
+    }
+  ]
+}

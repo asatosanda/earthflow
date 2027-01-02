@@ -30,8 +30,25 @@ namespace Earthflow.Core
 
         public Vec3 Eye => Sphere.Point(Longitude, Latitude) * Distance;
 
+        // The screen's height on the ground, in globe radii, for each globe radius of altitude.
+        static readonly double WidthPerAltitude = 2 * Math.Tan(FieldOfView / 2 * Sphere.Degrees);
+
         /// <summary>The height of the view on the ground straight below, in degrees of arc.</summary>
-        double ViewDegrees => Altitude * 2 * Math.Tan(FieldOfView / 2 * Sphere.Degrees) / Sphere.Degrees;
+        double ViewDegrees => Altitude * WidthPerAltitude / Sphere.Degrees;
+
+        /// <summary>A flight from here to another view.</summary>
+        public Flight To(double longitude, double latitude, double altitude) => new Flight(
+            Sphere.Point(Longitude, Latitude), Altitude * WidthPerAltitude,
+            Sphere.Point(longitude, latitude), altitude * WidthPerAltitude);
+
+        /// <summary>Jumps to a view of a flight and stops all gliding.</summary>
+        public void Set((Vec3 Place, double Width) view)
+        {
+            Longitude = Sphere.Longitude(view.Place);
+            Latitude = Math.Max(-MaxLatitude, Math.Min(MaxLatitude, Sphere.Latitude(view.Place)));
+            Altitude = targetAltitude = Math.Max(Lowest, Math.Min(Highest, view.Width / WidthPerAltitude));
+            eastSpeed = northSpeed = 0;
+        }
 
         /// <summary>Moves the globe with the pointer. Distances are in screen heights, right and up.</summary>
         public void Drag(double right, double up, double seconds)

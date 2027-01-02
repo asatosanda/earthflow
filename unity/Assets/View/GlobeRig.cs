@@ -23,6 +23,18 @@ namespace Earthflow.View
 
         Vector3 lastMouse, pressedAt;
         bool dragging;
+        Flight flight;
+        float flown;
+
+        public bool Flying => flight != null;
+
+        /// <summary>Flies to a view. Any key, drag or scroll takes the camera back.</summary>
+        public void FlyTo(double longitude, double latitude, double altitude)
+        {
+            flight = Orbit.To(longitude, latitude, altitude);
+            // People who asked their computer for less motion go there at once.
+            flown = Page.ReducedMotion ? 1 : 0;
+        }
 
         /// <summary>Back to the opening view, and stays there. For the speed check.</summary>
         public void Freeze()
@@ -67,6 +79,15 @@ namespace Earthflow.View
             float closer = Axis(KeyCode.Equals, KeyCode.Minus) + Axis(KeyCode.KeypadPlus, KeyCode.KeypadMinus);
             Orbit.Zoom(closer * KeyZoom * seconds);
 
+            if (dragging || Input.mouseScrollDelta.y != 0 || closer != 0 || !Controls.HasFocus && (east != 0 || north != 0))
+                flight = null;
+            if (flight != null)
+            {
+                flown += seconds / (float)flight.Seconds;
+                Orbit.Set(flight.AtTime(flown));
+                if (flown >= 1)
+                    flight = null;
+            }
             Orbit.Step(seconds);
             Place();
         }

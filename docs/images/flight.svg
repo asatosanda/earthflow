@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" font-family="system-ui, sans-serif" font-size="14">
+  <title>The camera climbs, travels high up, and comes down again</title>
+  <rect width="720" height="240" fill="#ffffff"/>
+  <clipPath id="g"><rect width="720" height="205"/></clipPath>
+  <circle cx="360" cy="1100" r="930" fill="#dce9f6" stroke="#3b6ea5" stroke-width="2" clip-path="url(#g)"/>
+  <path d="M120 155C150 20 570 20 600 155" fill="none" stroke="#d96b4a" stroke-width="3"/>
+  <path d="M120 155C270 128 450 128 600 155" fill="none" stroke="#999" stroke-width="2" stroke-dasharray="6 5"/>
+  <circle cx="120" cy="155" r="7" fill="#222"/><circle cx="600" cy="155" r="7" fill="#222"/>
+  <g fill="#222" text-anchor="middle">
+    <text x="100" y="140">Stop 1</text><text x="622" y="140">Stop 2</text>
+    <text x="360" y="42">Climb, travel, come down: calm to watch</text>
+    <text x="360" y="125">Stay low: the ground races by</text>
+    <text x="360" y="228">High up, the same trip crosses fewer screens, so the picture moves less.</text>
+  </g>
+</svg>
