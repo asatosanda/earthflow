@@ -66,12 +66,12 @@ namespace Earthflow.View
             pause.AddToClassList("pause");
             first.Add(pause);
             date = Text(first, "Loading the wind", "date");
-            time = new Slider(0, 1);
+            time = new Slider(0, 1) { pageSize = 0 }; // 0 jumps to where the mouse clicks.
             time.AddToClassList("time");
             time.RegisterValueChangedCallback(change => Wind.GoTo(change.newValue));
             time.RegisterCallback<PointerDownEvent>(_ => Wind.Scrubbing = true, TrickleDown.TrickleDown);
-            time.RegisterCallback<PointerUpEvent>(_ => Wind.Scrubbing = false, TrickleDown.TrickleDown);
-            time.RegisterCallback<PointerCaptureOutEvent>(_ => Wind.Scrubbing = false);
+            time.RegisterCallback<PointerUpEvent>(_ => EndScrub(), TrickleDown.TrickleDown);
+            time.RegisterCallback<PointerCaptureOutEvent>(_ => EndScrub(), TrickleDown.TrickleDown);
             time.SetEnabled(false);
             first.Add(time);
 
@@ -91,7 +91,7 @@ namespace Earthflow.View
             scale = Box(colors, "scale");
 
             // After a click the arrow keys should turn the globe again. Only Tab selects a control for the keyboard.
-            screen.RegisterCallback<PointerUpEvent>(_ => screen.schedule.Execute(LetGo));
+            screen.RegisterCallback<PointerUpEvent>(_ => screen.schedule.Execute(LetGo), TrickleDown.TrickleDown);
             screen.panel.visualTree.RegisterCallback<NavigationMoveEvent>(KeepArrows, TrickleDown.TrickleDown);
             Rig.Clicked += probe.Place;
         }
@@ -106,6 +106,12 @@ namespace Earthflow.View
         {
             Vector3 look = Camera.ScreenPointToRay(mouse).direction;
             return Sphere.Hit(Rig.Orbit.Eye, new Vec3(look.x, look.y, look.z));
+        }
+
+        void EndScrub()
+        {
+            Wind.Scrubbing = false;
+            screen.schedule.Execute(LetGo);
         }
 
         // The height buttons share their focus with their group, which ignores Blur. Moving the focus first always works.
@@ -150,7 +156,6 @@ namespace Earthflow.View
         void FillIn()
         {
             time.highValue = (float)((Wind.Clock.Maps - 1) * Wind.Clock.HoursPerMap);
-            time.pageSize = (float)Wind.Clock.HoursPerMap;
             time.SetEnabled(true);
             WindManifest.Level[] levels = Wind.Maps.Manifest.levels;
             var names = new string[levels.Length];
