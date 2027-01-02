@@ -51,7 +51,7 @@ namespace Earthflow.View
 
         public bool TryGet(int level, int map, out WindMap found) => loaded.TryGetValue((level, map), out found);
 
-        /// <summary>Asks for a map and the two after it, and forgets all others.</summary>
+        /// <summary>Asks for a map and the two after it.</summary>
         public void Need(int level, int map)
         {
             for (int i = 0; i < 3; i++)
@@ -61,6 +61,11 @@ namespace Earthflow.View
                 if (!loaded.ContainsKey(key) && requested.Add(key))
                     StartCoroutine(Load(key.Item1, key.Item2));
             }
+        }
+
+        /// <summary>Frees all maps except one and the two after it. Call it only when the particles use those.</summary>
+        public void KeepOnly(int level, int map)
+        {
             old.Clear();
             foreach ((int Level, int Map) key in loaded.Keys)
                 if (key.Level != level || (key.Map - map + Manifest.count) % Manifest.count > 2)

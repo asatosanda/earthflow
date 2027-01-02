@@ -117,6 +117,7 @@ namespace Earthflow.View
                 (before, after, share) = (first, second, Clock.Share);
                 shownLevel = Level;
                 Running = true;
+                Maps.KeepOnly(Level, Clock.Before);
             }
             if (!Running)
                 return;
