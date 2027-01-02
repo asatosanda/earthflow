@@ -34,8 +34,13 @@ namespace Earthflow.View
 
         public void Show(Vec3? here)
         {
+            if (here == null)
+            {
+                Close();
+                return;
+            }
             place = here;
-            Controls.Display(card, place != null);
+            Controls.Display(card, true);
             Read();
         }
 

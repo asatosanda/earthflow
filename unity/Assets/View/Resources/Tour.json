@@ -3,7 +3,7 @@
   "stops": [
     {
       "title": "Down here",
-      "text": "This is Tokyo. Near the ground, the wind blows at {speed} right now.",
+      "text": "This is Tokyo. Near the ground, the wind blows at {speed}.",
       "time": "2026-01-11T03:00:00Z",
       "height": "ground",
       "view": { "longitude": 139.7, "latitude": 35.7, "altitude": 0.5 },
