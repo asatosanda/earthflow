@@ -34,10 +34,10 @@ namespace Earthflow.Core
         {
             look = look.Normalized;
             double toMiddle = -Vec3.Dot(eye, look);
-            double missSquared = (eye + look * toMiddle).Length * (eye + look * toMiddle).Length;
-            if (toMiddle < 0 || missSquared > 1)
+            double miss = (eye + look * toMiddle).Length;
+            if (toMiddle < 0 || miss > 1)
                 return null;
-            return (eye + look * (toMiddle - Math.Sqrt(1 - missSquared))).Normalized;
+            return (eye + look * (toMiddle - Math.Sqrt(1 - miss * miss))).Normalized;
         }
 
         /// <summary>Wraps a longitude to -180 up to 180.</summary>

@@ -26,7 +26,7 @@ namespace Earthflow.View
 
         PanelSettings settings;
         VisualElement screen;
-        Label status, date, legend, report;
+        Label status, credit, date, legend, report;
         Button pause;
         Slider time;
         RadioButtonGroup heights;
@@ -50,7 +50,9 @@ namespace Earthflow.View
             about.AddToClassList("about");
             Text(about, "Earthflow", "title");
             Text(about, "Drag to turn, scroll to zoom, and click the globe to read the wind there.", "quiet");
+            Text(about, "Keys: arrows turn, + and - zoom, comma and period change the time, P reads the wind in the middle.", "quiet");
             status = Text(about, "", "quiet");
+            credit = Text(about, "Pictures: NASA GIBS, Blue Marble. Wind: NOAA Global Forecast System, simplified.", "quiet");
             report = Text(about, "", "report");
             probe = new Probe(top, screen, this);
 
@@ -71,18 +73,19 @@ namespace Earthflow.View
             first.Add(time);
 
             VisualElement second = Box(bar, "row");
+            VisualElement height = Box(second, "group");
+            Text(height, "Height", "heading");
             heights = new RadioButtonGroup();
-            heights.AddToClassList("group");
             heights.RegisterValueChangedCallback(change => Wind.Show(change.newValue));
-            second.Add(heights);
+            height.Add(heights);
             VisualElement layers = Box(second, "group");
+            Text(layers, "Show", "heading");
             wind = Switch(layers, "Wind (H)", on => Wind.Hidden = !on);
             sunlight = Switch(layers, "Sunlight (L)", on => Sun.Sunlight = on);
             glow = Switch(layers, "Air (G)", on => Sun.Glow = on);
             VisualElement colors = Box(second, "legend");
             legend = Text(colors, "", "quiet");
             scale = Box(colors, "scale");
-            Text(bar, "Pictures: NASA GIBS, Blue Marble. Wind: NOAA Global Forecast System, simplified.", "quiet");
 
             // After a click the arrow keys should turn the globe again. Only Tab selects a control for the keyboard.
             screen.RegisterCallback<PointerUpEvent>(_ => screen.schedule.Execute(LetGo));
@@ -142,7 +145,7 @@ namespace Earthflow.View
             WindManifest.Level[] levels = Wind.Maps.Manifest.levels;
             var names = new string[levels.Length];
             for (int i = 0; i < names.Length; i++)
-                names[i] = $"{levels[i].name} ({i + 1})";
+                names[i] = $"{levels[i].height} ({i + 1})";
             heights.choices = names;
         }
 
@@ -180,6 +183,7 @@ namespace Earthflow.View
             string check = Speed.Report ?? WindCheck.Report ?? AirCheck.Report ?? ProbeCheck.Report;
             Display(report, check != null);
             Display(status, check == null);
+            Display(credit, check == null);
             Display(bar, check == null);
             about.EnableInClassList("about", check == null);
             if (check != null)

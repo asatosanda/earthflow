@@ -13,10 +13,14 @@ the ground.
 | --- | --- |
 | Drag, arrow keys or W A S D | Turn the globe |
 | Scroll, + and - | Zoom |
+| Click, or P for the middle of the screen | Read the wind there |
+| Time slider, comma and period | Change the date and time |
 | 1, 2, 3 | Wind 10 m above the ground, about 1.5 km up, or about 10 km up |
 | Space | Pause |
 | L | Sunlight on or off |
+| G | Glow of the air on or off |
 | H | Hide or show the wind |
+| Tab, then arrow keys, Space and Esc | Select a button or the slider, use it, and let go |
 
 ## How it is built
 
@@ -26,7 +30,8 @@ scene is created from code, and GitHub tests and builds every push with Unity 60
 `tools/wind` turns NOAA's weather files into small maps before each build.
 
 Design notes, in plain words: [the globe](docs/design/globe.md), [the wind maps](docs/design/wind-maps.md),
-[the particles](docs/design/particles.md), [the sun](docs/design/sun.md) and [the air](docs/design/air.md)
+[the particles](docs/design/particles.md), [the sun](docs/design/sun.md), [the air](docs/design/air.md) and
+[the controls](docs/design/controls.md)
 
 ## Check it on your computer
 
@@ -36,6 +41,8 @@ Design notes, in plain words: [the globe](docs/design/globe.md), [the wind maps]
   made-up wind. They should come back to where they started.
 - [Air accuracy](https://asatosanda.github.io/earthflow/?check=air): compares the glow from your graphics card with a
   slow, more exact calculation.
+- [Probe accuracy](https://asatosanda.github.io/earthflow/?check=probe): compares the wind you read on the globe with
+  NOAA's own numbers.
 
 ## Run the tests
 

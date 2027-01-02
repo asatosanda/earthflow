@@ -14,7 +14,7 @@ namespace Earthflow.View
         [Serializable]
         public sealed class Level
         {
-            public string folder, name;
+            public string folder, name, height;
             /// <summary>The speed in m/s at the fast end of the color scale.</summary>
             public float range;
             /// <summary>Extra speed-up for heights where the wind is slow.</summary>

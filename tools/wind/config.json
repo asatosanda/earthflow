@@ -3,8 +3,8 @@
   "hours": 6,
   "count": 41,
   "levels": [
-    { "folder": "ground", "name": "10 m above the ground", "field": "10 m above ground", "range": 25, "speedUp": 2 },
-    { "folder": "low", "name": "About 1.5 km up", "field": "850 mb", "range": 40, "speedUp": 2 },
-    { "folder": "jet", "name": "About 10 km up", "field": "250 mb", "range": 80, "speedUp": 1 }
+    { "folder": "ground", "name": "10 m above the ground", "height": "10 m", "field": "10 m above ground", "range": 25, "speedUp": 2 },
+    { "folder": "low", "name": "About 1.5 km up", "height": "1.5 km", "field": "850 mb", "range": 40, "speedUp": 2 },
+    { "folder": "jet", "name": "About 10 km up", "height": "10 km", "field": "250 mb", "range": 80, "speedUp": 1 }
   ]
 }

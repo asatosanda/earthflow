@@ -153,7 +153,7 @@ def main():
         for level in CONFIG["levels"]:
             results = list(pool.map(lambda item: convert(level, *item), enumerate(times())))
             total += sum(size for _, size in results)
-            shown = {key: level[key] for key in ("folder", "name", "range", "speedUp")}
+            shown = {key: level[key] for key in ("folder", "name", "height", "range", "speedUp")}
             manifest["levels"].append(shown | {"strongest": [strongest for strongest, _ in results]})
     (OUTPUT / "manifest.json").write_text(json.dumps(manifest))
     (OUTPUT / "probe-cases.csv").write_text(probe_cases())

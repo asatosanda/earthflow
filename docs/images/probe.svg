@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" font-family="system-ui, sans-serif" font-size="14">
+  <title>A click becomes a line from the camera, which meets the globe at one place</title>
+  <rect width="720" height="250" fill="#ffffff"/>
+  <circle cx="500" cy="120" r="85" fill="#dce9f6" stroke="#3b6ea5" stroke-width="2"/>
+  <path d="M60 130L432 70" stroke="#e0a100" stroke-width="3" fill="none"/>
+  <path d="M432 70L580 46" stroke="#e0a100" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+  <path d="M200 60V180" stroke="#555" stroke-width="4"/>
+  <circle cx="200" cy="107" r="6" fill="#d96b4a"/>
+  <circle cx="431" cy="70" r="7" fill="#ffffff" stroke="#d96b4a" stroke-width="4"/>
+  <path d="M42 130l22-12v24z" fill="#222"/>
+  <g fill="#222" text-anchor="middle">
+    <text x="55" y="165">Camera</text><text x="200" y="205">Screen</text><text x="240" y="92">Click</text>
+    <text x="392" y="50">Place</text><text x="510" y="130">Globe</text>
+    <text x="360" y="238">The line also leaves the globe at the back, but you only see the first place it touches.</text>
+  </g>
+</svg>

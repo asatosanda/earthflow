@@ -10,8 +10,8 @@ namespace Earthflow.View
     {
         // Screen heights per second, and zoom steps per second.
         const float KeySpeed = 0.6f, KeyZoom = 8;
-        // A press this short, in seconds and screen heights, is a click and not a drag.
-        const float ClickSeconds = 0.4f, ClickDistance = 0.008f;
+        // A press that moves less than this, in screen heights, is a click and not a drag.
+        const float ClickDistance = 0.008f;
 
         public Controls Controls;
 
@@ -22,7 +22,6 @@ namespace Earthflow.View
         public event Action<Vector3> Clicked;
 
         Vector3 lastMouse, pressedAt;
-        float pressedTime;
         bool dragging;
 
         void Update()
@@ -33,12 +32,11 @@ namespace Earthflow.View
             {
                 dragging = true;
                 lastMouse = pressedAt = Input.mousePosition;
-                pressedTime = Time.unscaledTime;
             }
             if (Input.GetMouseButtonUp(0) && dragging)
             {
                 dragging = false;
-                if (Time.unscaledTime - pressedTime < ClickSeconds && (Input.mousePosition - pressedAt).magnitude < ClickDistance * Screen.height)
+                if ((Input.mousePosition - pressedAt).magnitude < ClickDistance * Screen.height)
                     Clicked?.Invoke(pressedAt);
             }
             if (dragging)
