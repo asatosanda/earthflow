@@ -9,6 +9,8 @@ namespace Earthflow.View
     {
         const int RowsPerPart = 10;
         const float CaptureSeconds = 0.2f, LongestFrame = 0.05f, ScrubRest = 0.15f;
+        // Just longer than a whole trail, in steps of LongestFrame.
+        const int SettleSteps = 28, StepsPerCapture = 4;
 
         static readonly int Particles = Shader.PropertyToID("_Particles"), FirstRow = Shader.PropertyToID("_FirstRow"),
             SinceCapture = Shader.PropertyToID("_SinceCapture"), Fastest = Shader.PropertyToID("_FastestColor"),
@@ -51,6 +53,7 @@ namespace Earthflow.View
         WindMap before, after;
         double share;
         float sinceCapture, scrubbedAt = -1;
+        bool unsettled;
         int shownLevel = -1;
 
         void OnEnable() => Hidden = hidden;
@@ -81,6 +84,7 @@ namespace Earthflow.View
         {
             Level = level;
             Ready = false;
+            unsettled = true;
         }
 
         /// <summary>Jumps to another time, in hours since the first map.</summary>
@@ -89,6 +93,7 @@ namespace Earthflow.View
             Clock.Set(hours);
             scrubbedAt = Time.unscaledTime;
             Ready = false;
+            unsettled = true;
         }
 
         /// <summary>The wind now at a place on the globe, in m/s. Only when Ready.</summary>
@@ -124,10 +129,21 @@ namespace Earthflow.View
             field.SetCap(new Vector3((float)middle.X, (float)middle.Y, (float)middle.Z),
                 ViewCap.Radius(Rig.Orbit.Distance, (double)Screen.width / Screen.height));
             field.Move(before, after, share, windSeconds, seconds, capture, fresh);
+            if (Ready && unsettled && Paused)
+                Settle();
+            unsettled &= !Ready;
             if (Ready && !Scrubbing)
                 Clock.Advance(windSeconds);
             if (!Hidden)
                 Draw();
+        }
+
+        /// <summary>While paused, blows the particles along once, so that the trails show the new time or height.</summary>
+        void Settle()
+        {
+            for (int i = 1; i <= SettleSteps; i++)
+                field.Move(before, after, share, LongestFrame * HoursPerSecond * 3600, LongestFrame, i % StepsPerCapture == 0, false);
+            sinceCapture = 0;
         }
 
         void Draw()
