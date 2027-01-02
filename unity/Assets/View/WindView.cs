@@ -8,7 +8,7 @@ namespace Earthflow.View
     public sealed class WindView : MonoBehaviour
     {
         const int RowsPerPart = 10;
-        const float CaptureSeconds = 0.2f, LongestFrame = 0.05f;
+        const float CaptureSeconds = 0.2f, LongestFrame = 0.05f, ScrubRest = 0.15f;
 
         static readonly int Particles = Shader.PropertyToID("_Particles"), FirstRow = Shader.PropertyToID("_FirstRow"),
             SinceCapture = Shader.PropertyToID("_SinceCapture"), Fastest = Shader.PropertyToID("_FastestColor"),
@@ -21,9 +21,24 @@ namespace Earthflow.View
         public WindClock Clock { get; private set; }
         /// <summary>The height shown, as a number into the manifest's levels.</summary>
         public int Level { get; private set; } = 2;
-        public bool Paused { get; private set; }
+        public bool Paused { get; set; }
+        /// <summary>True while the time slider is held. The clock waits.</summary>
+        public bool Scrubbing { get; set; }
+        /// <summary>False while maps for the current time and height are still loading.</summary>
+        public bool Ready { get; private set; }
+
+        bool hidden;
         /// <summary>The wind keeps moving, but is not drawn.</summary>
-        public bool Hidden { get; private set; }
+        public bool Hidden
+        {
+            get => hidden;
+            set
+            {
+                hidden = value;
+                Shader.SetGlobalFloat(GlobeLight, hidden ? 1 : 0.55f);
+            }
+        }
+
         public bool Running { get; private set; }
         public Texture2D ColorScale { get; private set; }
         /// <summary>Hours of wind per second.</summary>
@@ -35,10 +50,10 @@ namespace Earthflow.View
         Mesh mesh;
         WindMap before, after;
         double share;
-        float sinceCapture;
+        float sinceCapture, scrubbedAt = -1;
         int shownLevel = -1;
 
-        void OnEnable() => Shader.SetGlobalFloat(GlobeLight, Hidden ? 1 : 0.55f);
+        void OnEnable() => Hidden = hidden;
         void OnDisable() => Shader.SetGlobalFloat(GlobeLight, 1);
 
         void Start()
@@ -62,30 +77,35 @@ namespace Earthflow.View
             }
         }
 
-        void Update()
+        public void Show(int level)
         {
-            for (int i = 0; Maps.Manifest != null && i < Maps.Manifest.levels.Length; i++)
-                if (Input.GetKeyDown(KeyCode.Alpha1 + i))
-                    Level = i;
-            if (Input.GetKeyDown(KeyCode.Space))
-                Paused = !Paused;
-            if (Input.GetKeyDown(KeyCode.H))
-            {
-                Hidden = !Hidden;
-                Shader.SetGlobalFloat(GlobeLight, Hidden ? 1 : 0.55f);
-            }
+            Level = level;
+            Ready = false;
         }
+
+        /// <summary>Jumps to another time, in hours since the first map.</summary>
+        public void GoTo(double hours)
+        {
+            Clock.Set(hours);
+            scrubbedAt = Time.unscaledTime;
+            Ready = false;
+        }
+
+        /// <summary>The wind now at a place on the globe, in m/s. Only when Ready.</summary>
+        public Vec3 At(Vec3 place) => before.Grid.At(place) * (1 - share) + after.Grid.At(place) * share;
 
         void LateUpdate()
         {
             if (Maps.Manifest == null)
                 return;
             Clock ??= new WindClock(Maps.Manifest.Start, Maps.Manifest.hours, Maps.Manifest.count);
-            Maps.Need(Level, Clock.Before);
+            // A moving slider passes many maps, so downloads wait until it rests.
+            if (Time.unscaledTime - scrubbedAt >= ScrubRest)
+                Maps.Need(Level, Clock.Before);
             // Until the next maps arrive, the clock waits and the last wind keeps blowing.
-            bool ready = Maps.TryGet(Level, Clock.Before, out WindMap first) & Maps.TryGet(Level, Clock.Before + 1, out WindMap second);
-            bool fresh = ready && shownLevel != Level;
-            if (ready)
+            Ready = Maps.TryGet(Level, Clock.Before, out WindMap first) & Maps.TryGet(Level, Clock.Before + 1, out WindMap second);
+            bool fresh = Ready && shownLevel != Level;
+            if (Ready)
             {
                 (before, after, share) = (first, second, Clock.Share);
                 shownLevel = Level;
@@ -104,7 +124,7 @@ namespace Earthflow.View
             field.SetCap(new Vector3((float)middle.X, (float)middle.Y, (float)middle.Z),
                 ViewCap.Radius(Rig.Orbit.Distance, (double)Screen.width / Screen.height));
             field.Move(before, after, share, windSeconds, seconds, capture, fresh);
-            if (ready)
+            if (Ready && !Scrubbing)
                 Clock.Advance(windSeconds);
             if (!Hidden)
                 Draw();

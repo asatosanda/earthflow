@@ -43,8 +43,7 @@ namespace Earthflow.Core
         /// <summary>The wind at a point on the globe, in m/s, blended from the four values around it.</summary>
         public Vec3 At(Vec3 point)
         {
-            double longitude = Math.Atan2(point.X, -point.Z) / Sphere.Degrees;
-            double latitude = Math.Asin(Math.Max(-1, Math.Min(1, point.Y))) / Sphere.Degrees;
+            double longitude = Sphere.Longitude(point), latitude = Sphere.Latitude(point);
             double x = (longitude + 180) * 2, y = (90 - latitude) * 2;
             int left = (int)Math.Floor(x), top = Math.Min((int)y, Height - 2);
             double right = x - left, down = y - top;

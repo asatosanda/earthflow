@@ -55,8 +55,8 @@ a white field in full sunlight is 1, and the brightest air in the test is 0.39.
 One step of a normal screen's brightness is 0.004. These numbers are from C#.
 
 The page itself has a second check. [`?check=air`](https://asatosanda.github.io/earthflow/?check=air) draws 240 lines
-of sight with the real shader and compares them with the slow version in C#. In Chrome without a graphics card, the
-average difference is 0.0004 and the largest is 0.004.
+of sight with the real shader and compares them with the slow version in C#. The average difference is
+0.0004 and the largest is 0.004, both on a Mac with an Apple M3 and in Chrome without a graphics card.
 
 This shows that the shader solves the model correctly. It does not show that the model matches a photo of Earth.
 The scattering of the air molecules is set from published optical depths (Bodhaine et al., 1999).

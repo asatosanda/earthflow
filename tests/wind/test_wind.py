@@ -27,6 +27,13 @@ def test_encoding_keeps_calm_and_direction():
     assert np.abs(back[0] - east).max() <= 50 / 254 and np.abs(back[1] - north).max() <= 50 / 254
 
 
+def test_blending_is_exact_for_an_even_slope():
+    rows, columns = np.mgrid[0:build.HEIGHT, 0:build.WIDTH]
+    values = (90 - rows / 2) * 3 + (columns / 2 - 180)
+    assert build.blend(values, 12.3, -45.6) == pytest.approx(-45.6 * 3 + 12.3)
+    assert build.blend(values, -180, -90) == pytest.approx(-450)
+
+
 @needs_maps
 def test_every_map_matches_noaa():
     manifest = json.loads((build.OUTPUT / "manifest.json").read_text())

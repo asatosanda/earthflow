@@ -7,17 +7,20 @@ using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace Earthflow.Editor
 {
     /// <summary>Creates the scene from code and builds the web player.</summary>
     public static class Builder
     {
-        const string ScenePath = "Assets/Scenes/Main.unity";
+        const string ScenePath = "Assets/Scenes/Main.unity", PanelPath = "Assets/Scenes/Panel.asset";
 
         [MenuItem("Earthflow/Create scene")]
         public static void CreateScene()
         {
+            Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
+            AssetDatabase.Refresh();
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var viewer = new GameObject("Camera") { tag = "MainCamera" };
             var camera = viewer.AddComponent<Camera>();
@@ -39,15 +42,33 @@ namespace Earthflow.Editor
             speed.Globe = globe;
             speed.Wind = wind;
             speed.Sun = sun;
-            var hud = new GameObject("Hud").AddComponent<Hud>();
-            hud.Globe = globe;
-            hud.Rig = rig;
-            hud.Wind = wind;
-            hud.Speed = speed;
-            hud.WindCheck = speed.gameObject.AddComponent<WindCheck>();
-            hud.AirCheck = speed.gameObject.AddComponent<AirCheck>();
-            Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
+            var document = new GameObject("Controls").AddComponent<UIDocument>();
+            document.panelSettings = Panel();
+            var controls = document.gameObject.AddComponent<Controls>();
+            controls.Globe = globe;
+            controls.Rig = rig;
+            controls.Wind = wind;
+            controls.Sun = sun;
+            controls.Speed = speed;
+            controls.WindCheck = speed.gameObject.AddComponent<WindCheck>();
+            controls.AirCheck = speed.gameObject.AddComponent<AirCheck>();
+            controls.ProbeCheck = speed.gameObject.AddComponent<ProbeCheck>();
+            controls.ProbeCheck.Wind = wind;
+            controls.ProbeCheck.Controls = controls;
+            rig.Controls = controls;
             EditorSceneManager.SaveScene(scene, ScenePath);
+        }
+
+        static PanelSettings Panel()
+        {
+            var theme = AssetDatabase.LoadAssetAtPath<ThemeStyleSheet>("Assets/View/Theme.tss");
+            if (theme == null)
+                throw new BuildFailedException("Assets/View/Theme.tss did not import");
+            var panel = ScriptableObject.CreateInstance<PanelSettings>();
+            panel.themeStyleSheet = theme;
+            panel.scaleMode = PanelScaleMode.ConstantPixelSize;
+            AssetDatabase.CreateAsset(panel, PanelPath);
+            return panel;
         }
 
         // Run with: -batchmode -quit -executeMethod Earthflow.Editor.Builder.Web -customBuildPath <folder>

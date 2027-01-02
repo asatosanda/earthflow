@@ -79,7 +79,8 @@ namespace Earthflow.View
             {
                 // Linear, because the colors are numbers and must not be adjusted like a photo.
                 var picture = new Texture2D(2, 2, TextureFormat.RGBA32, false, true);
-                picture.LoadImage(bytes, true);
+                // Stays readable, for the probe.
+                picture.LoadImage(bytes, false);
                 loaded[(level, map)] = new WindMap(picture, about.strongest[map]);
             });
             requested.Remove((level, map));

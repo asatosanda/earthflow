@@ -10,6 +10,8 @@ NOAA packs hundreds of weather maps into one file. An index next to it says wher
 two maps needed are downloaded. They are kept in data/wind.
 """
 import json
+import math
+import random
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -115,6 +117,34 @@ def convert(level, number, when):
     return round(strongest, 3), path.stat().st_size
 
 
+def blend(values, longitude, latitude):
+    """The value at any place, from the four values of a map around it."""
+    x, y = (longitude + 180) * 2, (90 - latitude) * 2
+    left, top = int(x), min(int(y), HEIGHT - 2)
+    right, down = x - left, y - top
+    here, below = values[top], values[top + 1]
+    return ((here[left] * (1 - right) + here[(left + 1) % WIDTH] * right) * (1 - down)
+            + (below[left] * (1 - right) + below[(left + 1) % WIDTH] * right) * down)
+
+
+def probe_cases():
+    """NOAA's own wind, before it is rounded, at random places and times. The app's probe is compared with it."""
+    pick = random.Random(4)
+    lines = ["level,hours,longitude,latitude,east,north"]
+    for number, level in enumerate(CONFIG["levels"]):
+        for _ in range(4):
+            hours = pick.randrange(4 * CONFIG["hours"] * (CONFIG["count"] - 1)) / 4
+            first, share = divmod(hours / CONFIG["hours"], 1)
+            maps = {v: [read(grib_path(times()[int(first) + i], level, v), times()[int(first) + i]) for i in (0, 1)]
+                    for v in ("UGRD", "VGRD")}
+            for _ in range(50):
+                longitude = pick.uniform(-180, 180)
+                latitude = math.degrees(math.asin(pick.uniform(-1, 1)))  # Spread evenly over the globe.
+                wind = [blend(a, longitude, latitude) * (1 - share) + blend(b, longitude, latitude) * share for a, b in maps.values()]
+                lines.append(f"{number},{hours},{longitude:.5f},{latitude:.5f},{wind[0]:.3f},{wind[1]:.3f}")
+    return "\n".join(lines) + "\n"
+
+
 def main():
     with ThreadPoolExecutor(8) as pool:
         list(pool.map(fetch, times()))
@@ -126,6 +156,7 @@ def main():
             shown = {key: level[key] for key in ("folder", "name", "range", "speedUp")}
             manifest["levels"].append(shown | {"strongest": [strongest for strongest, _ in results]})
     (OUTPUT / "manifest.json").write_text(json.dumps(manifest))
+    (OUTPUT / "probe-cases.csv").write_text(probe_cases())
     print(f"{CONFIG['count'] * len(CONFIG['levels'])} maps, {total / 1e6:.1f} MB in {OUTPUT}")
 
 

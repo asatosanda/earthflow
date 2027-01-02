@@ -15,7 +15,10 @@ namespace Earthflow.View
 
         public WindView Wind;
 
-        bool lit = true;
+        public bool Sunlight { get; set; } = true;
+        /// <summary>Only shows with the sunlight on, because the air glows with it.</summary>
+        public bool Glow { get; set; } = true;
+
         Material air;
         Mesh mesh;
 
@@ -33,17 +36,11 @@ namespace Earthflow.View
 
         void OnDisable() => Shader.SetGlobalVector(SunId, Vector4.zero);
 
-        void Update()
-        {
-            if (Input.GetKeyDown(KeyCode.L))
-                lit = !lit;
-        }
-
         void LateUpdate()
         {
             Vec3 sun = Sun.Direction(Wind.Clock?.Now ?? FirstMoment);
-            Shader.SetGlobalVector(SunId, new Vector4((float)sun.X, (float)sun.Y, (float)sun.Z, lit ? 1 : 0));
-            if (lit)
+            Shader.SetGlobalVector(SunId, new Vector4((float)sun.X, (float)sun.Y, (float)sun.Z, Sunlight ? 1 : 0));
+            if (Sunlight && Glow)
                 Graphics.DrawMesh(mesh, Matrix4x4.identity, air, 0, null, 0, null, ShadowCastingMode.Off, false);
         }
 

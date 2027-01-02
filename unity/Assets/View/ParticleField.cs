@@ -5,10 +5,12 @@ using UnityEngine;
 namespace Earthflow.View
 {
     /// <summary>A wind map on the graphics card, and the speed that its largest value stands for.</summary>
-    public readonly struct WindMap
+    public sealed class WindMap
     {
         public readonly Texture2D Picture;
         public readonly float Strongest;
+
+        WindGrid grid;
 
         public WindMap(Texture2D picture, float strongest)
         {
@@ -17,6 +19,23 @@ namespace Earthflow.View
             picture.wrapModeV = TextureWrapMode.Clamp;
             picture.filterMode = FilterMode.Bilinear;
             Strongest = strongest;
+        }
+
+        /// <summary>The same map in C#, made when it is first needed.</summary>
+        public WindGrid Grid => grid ??= Read();
+
+        WindGrid Read()
+        {
+            Color32[] colors = Picture.GetPixels32();
+            var dots = new byte[colors.Length * 2];
+            for (int i = 0; i < colors.Length; i++)
+            {
+                // Unity's pictures start at the bottom, and the map starts in the north.
+                Color32 color = colors[(WindGrid.Height - 1 - i / WindGrid.Width) * WindGrid.Width + i % WindGrid.Width];
+                dots[i * 2] = color.r;
+                dots[i * 2 + 1] = color.g;
+            }
+            return new WindGrid(dots, Strongest);
         }
     }
 

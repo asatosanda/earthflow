@@ -1,3 +1,4 @@
+using System;
 using Earthflow.Core;
 using UnityEngine;
 
@@ -9,19 +10,38 @@ namespace Earthflow.View
     {
         // Screen heights per second, and zoom steps per second.
         const float KeySpeed = 0.6f, KeyZoom = 8;
+        // A press this short, in seconds and screen heights, is a click and not a drag.
+        const float ClickSeconds = 0.4f, ClickDistance = 0.008f;
+
+        public Controls Controls;
 
         /// <summary>Opens on Japan and the start of its jet stream.</summary>
         public Orbit Orbit { get; private set; } = new Orbit(140, 35);
 
-        Vector3 lastMouse;
+        /// <summary>A click or tap on the scene, in screen dots.</summary>
+        public event Action<Vector3> Clicked;
+
+        Vector3 lastMouse, pressedAt;
+        float pressedTime;
+        bool dragging;
 
         void Update()
         {
             // A long pause, such as a hidden tab, should not turn into a jump.
             float seconds = Mathf.Min(Time.unscaledDeltaTime, 0.1f);
-            if (Input.GetMouseButtonDown(0))
-                lastMouse = Input.mousePosition;
-            if (Input.GetMouseButton(0))
+            if (Input.GetMouseButtonDown(0) && !Controls.Covers(Input.mousePosition))
+            {
+                dragging = true;
+                lastMouse = pressedAt = Input.mousePosition;
+                pressedTime = Time.unscaledTime;
+            }
+            if (Input.GetMouseButtonUp(0) && dragging)
+            {
+                dragging = false;
+                if (Time.unscaledTime - pressedTime < ClickSeconds && (Input.mousePosition - pressedAt).magnitude < ClickDistance * Screen.height)
+                    Clicked?.Invoke(pressedAt);
+            }
+            if (dragging)
             {
                 Vector3 moved = (Input.mousePosition - lastMouse) / Screen.height;
                 lastMouse = Input.mousePosition;
@@ -32,7 +52,8 @@ namespace Earthflow.View
 
             float east = Axis(KeyCode.RightArrow, KeyCode.LeftArrow) + Axis(KeyCode.D, KeyCode.A);
             float north = Axis(KeyCode.UpArrow, KeyCode.DownArrow) + Axis(KeyCode.W, KeyCode.S);
-            if (!Orbit.Holding && (east != 0 || north != 0))
+            // While a button or slider is selected, these keys belong to it.
+            if (!Orbit.Holding && !Controls.HasFocus && (east != 0 || north != 0))
                 Orbit.Steer(east * KeySpeed, north * KeySpeed, seconds);
 
             // Browsers report very different wheel amounts, so one frame counts as three steps at most.
