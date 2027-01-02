@@ -6,21 +6,23 @@ a minute and shows the same numbers.
 
 ## MacBook with an Apple M3, Chrome, 2912 × 1710 pixels
 
-Measured 2 January 2027, with the version from before the buttons and the time slider were added.
+Both were measured on 2 January 2027.
 
-| | Frames per second | Middle frame time | Slowest 1% of frames |
-| --- | --- | --- | --- |
-| Empty screen | 120 | 8.0 ms | 10.0 ms |
-| Globe | 120 | 8.0 ms | 10.0 ms |
-| Globe, sun and air | 112 | 8.0 ms | 11.0 ms |
-| Globe, sun, air and 102,400 particles | 117 | 9.0 ms | 13.0 ms |
+| | Before the buttons | With the buttons in the app |
+| --- | --- | --- |
+| Empty screen | 120 fps | 120 fps |
+| Globe | 120 fps | 120 fps |
+| Globe, sun and air | 112 fps | 118 fps |
+| Globe, sun, air and 102,400 particles | 117 fps, slowest 1% of frames 13.0 ms | 99 fps, slowest 1% 15.0 ms |
 
-This screen shows at most 120 frames per second, so the first rows say "at least 120". Each row is one run of 8
-seconds. More is drawn in the last row than in the one above it, so 112 and 117 differ by chance, not because
-particles make it faster.
+At 60 frames per second, each frame has 16.7 ms. So even the slowest 1% of frames are fast enough.
+
+**These two runs cannot be compared fairly.** The second was zoomed in closer, which changes how much is drawn, and
+each row is one run of 8 seconds. Later versions of the check always use the same view and date. This screen shows at
+most 120 frames per second, so 120 means "at least 120".
 
 ## Not measured
 
-- The buttons and the time slider, on a computer with a graphics card.
+- The buttons themselves. The check hid them until after these runs, and now it has a row for them.
 - Any other computer, phone or browser.
 - With Low Power Mode or Chrome's Energy Saver on, this Mac may show 30 frames per second whatever is drawn.

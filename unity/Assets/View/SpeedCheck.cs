@@ -8,7 +8,8 @@ namespace Earthflow.View
 {
     /// <summary>
     /// Opening the page with ?check=speed measures frame times with nothing drawn, and then adding the globe, the
-    /// sun and air, and the wind. If the empty screen is just as slow, the browser is holding the speed down, not Earthflow.
+    /// sun and air, the wind, and the buttons. The view and the date are always the same, so that two runs can be
+    /// compared. If the empty screen is just as slow, the browser is holding the speed down, not Earthflow.
     /// </summary>
     public sealed class SpeedCheck : MonoBehaviour
     {
@@ -19,6 +20,8 @@ namespace Earthflow.View
         public SunView Sun;
 
         public string Report { get; private set; }
+        /// <summary>True while the buttons are part of the measurement.</summary>
+        public bool WithButtons { get; private set; }
 
         readonly StringBuilder text = new StringBuilder();
 
@@ -27,10 +30,12 @@ namespace Earthflow.View
             if (!Application.absoluteURL.Contains("check=speed"))
                 yield break;
             Report = "Speed check: loading. Keep this tab in front.";
+            Wind.Rig.Freeze();
             while (Globe.Remaining > 0 || Globe.Drawn == 0 || !Wind.Running)
                 yield return null;
             text.AppendLine("Earthflow speed check");
             text.AppendLine($"{SystemInfo.graphicsDeviceName}, {Screen.width} x {Screen.height} pixels");
+            Wind.GoTo(0);
             Wind.enabled = false;
             Globe.enabled = false;
             Sun.enabled = false;
@@ -41,6 +46,9 @@ namespace Earthflow.View
             yield return Measure("Globe, sun and air");
             Wind.enabled = true;
             yield return Measure($"Globe, sun, air and {ParticleField.Count:N0} particles");
+            WithButtons = true;
+            yield return Measure("Everything, with the buttons");
+            WithButtons = false;
             Report = text.ToString();
             Debug.Log($"Speed check done\n{text}");
         }

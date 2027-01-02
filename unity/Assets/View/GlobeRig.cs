@@ -24,6 +24,14 @@ namespace Earthflow.View
         Vector3 lastMouse, pressedAt;
         bool dragging;
 
+        /// <summary>Back to the opening view, and stays there. For the speed check.</summary>
+        public void Freeze()
+        {
+            Orbit = new Orbit(140, 35);
+            Place();
+            enabled = false;
+        }
+
         void Update()
         {
             // A long pause, such as a hidden tab, should not turn into a jump.
@@ -60,6 +68,11 @@ namespace Earthflow.View
             Orbit.Zoom(closer * KeyZoom * seconds);
 
             Orbit.Step(seconds);
+            Place();
+        }
+
+        void Place()
+        {
             transform.position = ToUnity(Orbit.Eye);
             transform.rotation = Quaternion.LookRotation(-transform.position, Vector3.up);
         }

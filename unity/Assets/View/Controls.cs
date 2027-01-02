@@ -1,3 +1,4 @@
+using System;
 using System.Globalization;
 using Earthflow.Core;
 using UnityEngine;
@@ -199,12 +200,13 @@ namespace Earthflow.View
             Display(report, check != null);
             Display(status, check == null);
             Display(credit, check == null);
-            Display(bar, check == null);
+            Display(bar, check == null || Speed.WithButtons);
             about.EnableInClassList("about", check == null);
             if (check != null)
             {
                 Set(report, check);
-                return;
+                if (!Speed.WithButtons)
+                    return;
             }
             Set(pause, Wind.Paused ? "Play" : "Pause");
             wind.SetValueWithoutNotify(!Wind.Hidden);
@@ -215,7 +217,9 @@ namespace Earthflow.View
             {
                 time.SetValueWithoutNotify((float)Wind.Clock.Hours);
                 heights.SetValueWithoutNotify(Wind.Level);
-                Set(date, Wind.Clock.Now.ToString("d MMMM yyyy, HH:mm", CultureInfo.InvariantCulture) + " UTC");
+                // In steps of ten minutes, because a new text every frame costs time and cannot be read.
+                DateTime now = Wind.Clock.Now;
+                Set(date, now.AddMinutes(-now.Minute % 10).ToString("d MMMM yyyy, HH:mm", CultureInfo.InvariantCulture) + " UTC");
                 float range = Wind.Maps.Manifest.levels[Wind.Level].range;
                 Set(legend, $"0 to {range:0} m/s ({range * 2.23694f:0} mph) or more");
                 if (Wind.ColorScale != null && scale.style.backgroundImage.value.texture == null)
