@@ -31,7 +31,7 @@ namespace Earthflow.View
         Slider time;
         RadioButtonGroup heights;
         Toggle wind, sunlight, glow;
-        VisualElement scale, bar, about;
+        VisualElement scale, bar, about, nowhere;
         Probe probe;
         float smoothedFrame = 1 / 60f, nextText;
         bool announced;
@@ -46,6 +46,9 @@ namespace Earthflow.View
             screen = Box(document.rootVisualElement, "screen", false);
 
             VisualElement top = Box(screen, "top", false);
+            nowhere = Box(top, "nowhere", false);
+            nowhere.focusable = true;
+            nowhere.tabIndex = -1;
             about = Box(top, "card");
             about.AddToClassList("about");
             Text(about, "Earthflow", "title");
@@ -105,7 +108,14 @@ namespace Earthflow.View
             return Sphere.Hit(Rig.Orbit.Eye, new Vec3(look.x, look.y, look.z));
         }
 
-        void LetGo() => (screen.focusController.focusedElement as VisualElement)?.Blur();
+        // The height buttons share their focus with their group, which ignores Blur. Moving the focus first always works.
+        void LetGo()
+        {
+            if (!HasFocus)
+                return;
+            nowhere.Focus();
+            nowhere.Blur();
+        }
 
         // Without this, the first arrow key would select a button instead of turning the globe.
         void KeepArrows(NavigationMoveEvent move)
